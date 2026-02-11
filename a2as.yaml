@@ -1,0 +1,419 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: manvith-reddy-30/buffer-stock-management-system
+    source: https://github.com/manvith-reddy-30/buffer-stock-management-system
+    branch: main
+    commit: "bea073fb"
+    scope: [backend/agents/reportAgent/agent.py, backend/agents/reportAgent/prompt.py, backend/agents/weatherAgent/hyderabad/agent.py,
+      backend/agents/weatherAgent/medak/agent.py, backend/agents/weatherAgent/nalgonda/agent.py, backend/agents/weatherAgent/rangareddy/agent.py,
+      backend/agents/weatherAgent/warangal/agent.py, backend/report/hyderabad.py, backend/report/medak.py, backend/report/nalgonda.py,
+      backend/report/rangareddy.py, backend/report/warangal.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:57:02Z'
+    url: https://a2as.org/certified/agents/manvith-reddy-30/buffer-stock-management-system
+  signatures:
+    digest: sha256:2kvQKf0GxypJOmhMntjxgIbHuKxuxuDiM23M5vDZgj0
+    key: ed25519:XP80uyvk0mDHJLmVLQ1bkrDhAaWI1UaamEHhlc0J29I
+    sig: ed25519:-9Etow7fcj8uqTTjdu2N5PeX2QrFXrtz3PTuu24wapWloTn6WMILDQIl83-Z8K4nCRPd4UOU8eNeujaUpnexCw
+
+agents:
+  root_agent.0:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Generates a buffer stock report for Medak using price trends, buffer levels, and weather data
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+  root_agent.1:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: warangal_weather_agent
+      description: This agent provides weather report of warangal district  of telangana state ,india.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: warangal_weather
+      instance: root_agent
+  root_agent.10:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: medak_weather_agent
+      description: This agent provides weather report of medak district  of telangana state ,india.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: medak_weather
+      instance: root_agent
+  root_agent.2:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: rangareddy_weather_agent
+      description: This agent provides weather report of rangareddy district  of telangana state ,india.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: rangareddy_weather
+      instance: root_agent
+  root_agent.3:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: hyderabad_weather_agent
+      description: This agent provides weather report of hyderabad place of telangana state ,india.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: hyderabad_weather
+      instance: root_agent
+  root_agent.4:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Analyzes tomato prices, weather, and buffer stock across 5 Telangana regions [HYDERABAD,MEDAK,NALGONDA,RANGAREDDY,WARANGAL]
+        and provides logistics recommendations.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+  root_agent.5:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: nalgonda_weather_agent
+      description: This agent provides weather report of nalgonda district  of telangana state ,india.
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: nalgonda_weather
+      instance: root_agent
+  root_agent.6:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Generates a buffer stock report for Warangal using price trends, buffer levels, and weather data
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+  root_agent.7:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Generates a buffer stock report for Warangal using price trends, buffer levels, and weather data
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+  root_agent.8:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Analyzes and generates the report for Nalgonda based upon the last week actual tomato prices and next week
+        predicted prices and weather reports
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+  root_agent.9:
+    type: instance
+    models: [MODEL]
+    tools: [google_search]
+    params:
+      name: report_agent
+      description: Analyzes and generates the report for hyderabad based upon the last week actual tomato prices and next
+        week predicted prices and weather reports
+      instruction: ['You are a supply chain analyst focused on agricultural planning. Your task is to generate a detailed
+          buffer stock management report for **Warangal**, focusing on tomato supply.', 'You are provided with:', '- **Actual
+          tomato prices from the past week** for Warangal, Hyderabad, Nalgonda, Rangareddy, and Medak.', '- **Predicted tomato
+          prices for the next 7 days** for these districts.', '- **Current buffer stock levels (in tons)** for each of the
+          above districts.', '- **Weather forecasts** for all districts.', 'Your objectives are:', 1. Analyze **Warangal’s**
+          tomato price trends using both actual and predicted data., 2. Evaluate **weather conditions** and their potential
+          impact on supply and demand in Warangal., '3. Use buffer stock levels and price trends from **neighboring districts**
+          (Hyderabad, Nalgonda, Rangareddy, Medak) to assess potential:', '- **Risks or opportunities** for Warangal’s buffer
+          planning.', '- **Inter-district mobilization** if needed (e.g., if another district has excess stock and stable
+          prices).', '4. Provide a recommendation on:', '- Whether Warangal’s buffer is **sufficient, excessive, or insufficient**.',
+        '- Any **action plan** (e.g., procure more stock, transfer from other regions, reduce storage).', '5. Keep the focus
+          of the analysis on Warangal, but use the other districts for supporting context.', 'The final report must be:',
+        '- **Clear, structured, and actionable**.', '- Written in plain language for agricultural officers or planning teams.',
+        '- Conclude with a brief summary of your recommendation.', Output the report as a structured text under the key `buffer_stock_report`.]
+      output_key: buffer_stock_report
+      instance: root_agent
+
+models:
+  MODEL:
+    type: literal
+    agents: [root_agent.0, root_agent.1, root_agent.2, root_agent.3, root_agent.4, root_agent.5, root_agent.6, root_agent.7,
+      root_agent.8, root_agent.9, root_agent.10]
+
+tools:
+  google_search:
+    type: module
+    agents: [root_agent.0, root_agent.1, root_agent.2, root_agent.3, root_agent.4, root_agent.5, root_agent.6, root_agent.7,
+      root_agent.8, root_agent.9, root_agent.10]
+
+imports:
+  admin_routes: routers.admin_routes
+  analyst_routes: routers.analyst_routes
+  APIRouter: fastapi.APIRouter
+  Base: config.database.Base
+  BaseModel: pydantic.BaseModel
+  BufferClass: models.schemas.BufferClass
+  CORSMiddleware: fastapi.middleware.cors.CORSMiddleware
+  Depends: fastapi.Depends
+  Dict: typing.Dict
+  engine: config.database.engine
+  FastAPI: fastapi.FastAPI
+  func: sqlalchemy.func
+  google_search: google.adk.tools.google_search
+  Hyderabad: models.schemas.Hyderabad
+  hyderabad_predict: inference.hyderabad.predict_next_7_days
+  hyderabad_report: report.hyderabad.hyderabad_report
+  hyderabad_weather: agents.weatherAgent.hyderabad.agent.root_agent
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  LlmAgent: google.adk.agents.llm_agent.LlmAgent
+  load_dotenv: dotenv.load_dotenv
+  Medak: models.schemas.Medak
+  medak_predict: inference.medak.predict_next_7_days
+  medak_report: report.medak.medak_report
+  medak_weather: agents.weatherAgent.medak.agent.root_agent
+  Nalgonda: models.schemas.Nalgonda
+  nalgonda_predict: inference.nalgonda.predict_next_7_days
+  nalgonda_report: report.nalgonda.nalgonda_report
+  nalgonda_weather: agents.weatherAgent.nalgonda.agent.root_agent
+  os: os
+  Path: pathlib.Path
+  PROMPT: agents.weatherAgent.medak.prompt.PROMPT
+  RangaReddy: models.schemas.RangaReddy
+  rangareddy_predict: inference.rangareddy.predict_next_7_days
+  rangareddy_report: report.rangareddy.rangareddy_report
+  rangareddy_weather: agents.weatherAgent.rangareddy.agent.root_agent
+  Runner: google.adk.runners.Runner
+  Session: sqlalchemy.orm.Session
+  SessionLocal: config.database.SessionLocal
+  text: sqlalchemy.text
+  types: google.genai.types
+  users: routers.users
+  Warangal: models.schemas.Warangal
+  warangal_predict: inference.warangal.predict_next_7_days
+  warangal_report: report.warangal.warangal_report
+  warangal_weather: agents.weatherAgent.warangal.agent.root_agent
+  weather_report: report.weather.weather_report
+
+functions:
+  fetch_buffer_quantities:
+    type: sync
+    module: backend.routers.analyst_routes
+    args: [db]
+    params:
+      returns: dict
+  format_prices:
+    type: sync
+    module: backend.report.hyderabad
+    args: [label, last_week, next_week]
+  get_buffer_report:
+    type: async
+    module: backend.routers.analyst_routes
+    args: [city, db]
+  get_db:
+    type: sync
+    module: backend.routers.analyst_routes
+  get_weather:
+    type: async
+    module: backend.report.hyderabad
+    args: [weather_agent, key]
+  hyderabad_report:
+    type: async
+    module: backend.report.hyderabad
+    args: [hyderabad_last_week_actual, hyderabad_next_week_pred, nalgonda_last_week_actual, nalgonda_next_week_pred, rangareddy_last_week_actual,
+      rangareddy_next_week_pred, medak_last_week_actual, medak_next_week_pred, warangal_last_week_actual, warangal_next_week_pred,
+      buffer_quantity]
+  medak_report:
+    type: async
+    module: backend.report.medak
+    args: [medak_last_week_actual, medak_next_week_pred, hyderabad_last_week_actual, hyderabad_next_week_pred, nalgonda_last_week_actual,
+      nalgonda_next_week_pred, rangareddy_last_week_actual, rangareddy_next_week_pred, warangal_last_week_actual, warangal_next_week_pred,
+      buffer_quantity]
+  nalgonda_report:
+    type: async
+    module: backend.report.nalgonda
+    args: [nalgonda_last_week_actual, nalgonda_next_week_pred, hyderabad_last_week_actual, hyderabad_next_week_pred, rangareddy_last_week_actual,
+      rangareddy_next_week_pred, medak_last_week_actual, medak_next_week_pred, warangal_last_week_actual, warangal_next_week_pred,
+      buffer_quantity]
+  predict_next:
+    type: sync
+    module: backend.routers.analyst_routes
+    args: [city, db]
+  rangareddy_report:
+    type: async
+    module: backend.report.rangareddy
+    args: [warangal_last_week_actual, warangal_next_week_pred, hyderabad_last_week_actual, hyderabad_next_week_pred, nalgonda_last_week_actual,
+      nalgonda_next_week_pred, rangareddy_last_week_actual, rangareddy_next_week_pred, medak_last_week_actual, medak_next_week_pred,
+      buffer_quantity]
+  root:
+    type: sync
+    module: backend.main
+  test_analyst:
+    type: sync
+    module: backend.routers.analyst_routes
+  warangal_report:
+    type: async
+    module: backend.report.warangal
+    args: [warangal_last_week_actual, warangal_next_week_pred, hyderabad_last_week_actual, hyderabad_next_week_pred, nalgonda_last_week_actual,
+      nalgonda_next_week_pred, rangareddy_last_week_actual, rangareddy_next_week_pred, medak_last_week_actual, medak_next_week_pred,
+      buffer_quantity]
+  weather_report:
+    type: async
+    module: backend.report.weather
+    args: [place]
+    params:
+      returns: str
+
+variables:
+  MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [env_path]
+
+files:
+  .env:
+    type: literal
+    actions: [read]
